@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg: #080808;
+    --bg-header: #080808;
+    --bg-surface: rgba(10, 10, 10, 0.45);
+    --bg-card: rgba(12, 12, 12, 0.92);
+    --bg-input: rgba(255, 255, 255, 0.04);
+    --bg-input-hover: rgba(255, 255, 255, 0.08);
+    --text-primary: #ededed;
+    --text-secondary: #c8c8c8;
+    --text-muted: #555;
+    --text-dim: #383838;
+    --text-faint: #2a2a2a;
+    --border: rgba(255, 255, 255, 0.05);
+    --border-subtle: rgba(255, 255, 255, 0.04);
+    --border-mid: rgba(255, 255, 255, 0.08);
+    --vignette-color: rgba(0, 0, 0, 0.75);
+  }
+
+  [data-theme="light"] {
+    color-scheme: light;
+    --bg: #ededed;
+    --bg-header: #e6e6e6;
+    --bg-surface: rgba(255, 255, 255, 0.9);
+    --bg-card: rgba(255, 255, 255, 0.98);
+    --bg-input: rgba(0, 0, 0, 0.07);
+    --bg-input-hover: rgba(0, 0, 0, 0.12);
+    --text-primary: #080808;
+    --text-secondary: #1a1a1a;
+    --text-muted: #4a4a4a;
+    --text-dim: #6a6a6a;
+    --text-faint: #909090;
+    --border: rgba(0, 0, 0, 0.18);
+    --border-subtle: rgba(0, 0, 0, 0.1);
+    --border-mid: rgba(0, 0, 0, 0.22);
+    --vignette-color: rgba(0, 0, 0, 0.08);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--text-faint) var(--bg);
+  }
+
+  *::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--text-faint);
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: rgba(232, 160, 32, 0.2);
+    color: #ffb84d;
+  }
+}
+
+@layer components {
+
+  /* ── Film grain overlay ───────────────────────────────── */
+  .grain-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.055;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 128px 128px;
+    animation: grain 0.5s steps(1) infinite;
+    mix-blend-mode: overlay;
+  }
+
+  /* ── Cinematic vignette ───────────────────────────────── */
+  .vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    background: radial-gradient(ellipse at center, transparent 50%, var(--vignette-color) 100%);
+  }
+
+  /* ── Dark surface instead of glassmorphism ────────────── */
+  .surface {
+    background: var(--bg-input);
+    border: 1px solid var(--border-mid);
+  }
+
+  .surface-hover {
+    @apply surface transition-all duration-300;
+  }
+
+  .surface-hover:hover {
+    background: var(--bg-input-hover);
+    border-color: var(--border-mid);
+  }
+
+  /* keep `.glass` alias so older components don't break */
+  .glass {
+    @apply surface;
+  }
+
+  .glass-hover {
+    @apply surface-hover;
+  }
+
+  /* ── Amber gradient text ──────────────────────────────── */
+  .text-gradient {
+    background: linear-gradient(135deg, #e8a020 0%, #ffb84d 50%, #e8a020 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* keep old class name in case it's used */
+  .text-gradient-green {
+    @apply text-gradient;
+  }
+
+  /* ── Amber glow border ────────────────────────────────── */
+  .neon-border {
+    border: 1px solid rgba(232, 160, 32, 0.4);
+    box-shadow: 0 0 20px rgba(232, 160, 32, 0.15);
+  }
+
+  .neon-border-purple {
+    @apply neon-border;
+  }
+
+  /* ── Primary action button ────────────────────────────── */
+  .btn-primary {
+    @apply relative overflow-hidden font-semibold rounded-none px-8 py-3 transition-all duration-300 tracking-widest uppercase text-sm;
+    background: #e8a020;
+    color: #080808;
+    letter-spacing: 0.12em;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.12);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .btn-primary:hover::after {
+    opacity: 1;
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 0 40px rgba(232, 160, 32, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:disabled {
+    @apply opacity-40 cursor-not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* ── Ghost button ─────────────────────────────────────── */
+  .btn-ghost {
+    @apply relative overflow-hidden font-medium tracking-widest uppercase text-sm px-6 py-2.5 transition-all duration-300;
+    border: 1px solid var(--border-mid);
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+
+  .btn-ghost:hover {
+    border-color: rgba(232, 160, 32, 0.5);
+    color: #e8a020;
+  }
+
+  /* ── Horizontal ticker / marquee ─────────────────────── */
+  .ticker-wrapper {
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-flex;
+    animation: ticker 40s linear infinite;
+  }
+
+  /* ── Section label ────────────────────────────────────── */
+  .label-tag {
+    @apply inline-flex items-center gap-2 text-xs tracking-widest uppercase;
+    color: #e8a020;
+    letter-spacing: 0.2em;
+  }
+
+  /* ── Divider line ─────────────────────────────────────── */
+  .cinematic-divider {
+    @apply w-12 h-px;
+    background: rgba(232,160,32,0.5);
+  }
+}
+
+
